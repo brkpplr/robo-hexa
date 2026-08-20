@@ -467,8 +467,8 @@ class MyWindow(QMainWindow,Ui_client):
         try:
             command = cmd.CMD_POWER + '\n'
             self.client.send_data(command)
-            self.progress_Power1.setFormat(self.power_value[0]+"V")
-            self.progress_Power2.setFormat(self.power_value[1] + "V")
+            self.progress_Power1.setFormat(str(self.power_value[0])+"V")
+            self.progress_Power2.setFormat(str(self.power_value[1]) + "V")
             self.progress_Power1.setValue(self.restriction(round((float(self.power_value[0]) - 5.00) / 3.40 * 100), 0, 100))
             self.progress_Power2.setValue(self.restriction(round((float(self.power_value[1]) - 7.00) / 1.40 * 100), 0, 100))
             #print (command)
@@ -957,6 +957,14 @@ class calibrationWindow(QMainWindow,Ui_calibration):
         self.point[3][0] = self.four_x.text()
         self.point[3][1] = self.four_y.text()
         self.point[3][2] = self.four_z.text()
+
+        self.point[4][0] = self.five_x.text()
+        self.point[4][1] = self.five_y.text()
+        self.point[4][2] = self.five_z.text()
+
+        self.point[5][0] = self.six_x.text()
+        self.point[5][1] = self.six_y.text()
+        self.point[5][2] = self.six_z.text()
 
         self.Save_to_txt(self.point,'point')
         reply = QMessageBox.information(self,                        
